@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SmartCart Online Store</title>
+    <link rel="stylesheet" href="../css/contact.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav">
+            <div><a href="index.html">Home</a></div>
+            <div><a href="products.html">Products</a></div>
+            <div><a href="about.html">About Us</a></div>
+            <div><a href="contact.html">Contact Us</a></div>
+            <div class="user"><a href=""><img src="../image/user.png" alt="Account"></a></div>
+            <div class="user"><a href=""><img src="../image/shopping-cart.png" alt="Cart"></a></div>
+        </div>
+
+        <main class="contact-page">
+            <div class="page-title">
+                <h1>Contact Us</h1>
+                <p>Questions about an order, delivery or a product? Send us a message and we will reply within one
+                    working day.</p>
+            </div>
+
+            <div class="contact-layout">
+                <aside class="info glass">
+                    <h2>Get in touch</h2>
+                    <p>Prefer to reach us directly? Use any of these.</p>
+                    <dl>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:support@smartcart.com">support@smartcart.com</a></dd>
+                        <dt>Phone</dt>
+                        <dd><a href="tel:+94771234567">+94 77 123 4567</a></dd>
+                        <dt>Opening hours</dt>
+                        <dd>Monday to Saturday, 9:00 am to 6:00 pm</dd>
+                    </dl>
+                </aside>
+
+                <div class="form" >
+                    <form action="" method="post" name="form" onsubmit="return validateForm()">
+                        <div class="row">
+                            <div class="field">
+                                <label class="required" for="name">Full name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="field">
+                                <label class="required" for="Email">Email</label>
+                                <input type="email" id="Email" name="email" required>
+                            </div>
+                        </div>
+
+                        <fieldset class="field">
+                            <legend>Gender</legend>
+                            <div class="choices">
+                                <input type="radio" id="male" name="gender" value="Male">
+                                <label for="male">Male</label>
+                                <input type="radio" id="female" name="gender" value="Female">
+                                <label for="female">Female</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="Category">Product category</label>
+                            <select id="Category" name="Category">
+                                <option value="electronics">Electronics</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="computers">Computers</option>
+                                <option value="mobile">Mobile Devices</option>
+                            </select>
+                        </div>
+
+                        <fieldset class="field">
+                            <legend>Areas of interest</legend>
+                            <div class="choices">
+                                <input type="checkbox" id="newproducts" name="interest" value="New Products">
+                                <label for="newproducts">New Products</label>
+                                <input type="checkbox" id="specialoffers" name="interest" value="Special Offers">
+                                <label for="specialoffers">Special Offers</label>
+                                <input type="checkbox" id="computeracc" name="interest" value="Computer Accessories">
+                                <label for="computeracc">Computer Accessories</label>
+                                <input type="checkbox" id="mobileacc" name="interest" value="Mobile Accessories">
+                                <label for="mobileacc">Mobile Accessories</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="How can we help?"></textarea>
+                        </div>
+
+                        <div class="actions">
+                            <input type="submit" value="Send message">
+                            <input type="reset" value="Clear form">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <div class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-brand">SmartCart</h3>
+                    <p>Electronic items, gadgets and accessories at unbeatable prices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="mailto:support@smartcart.com">support@smartcart.com</a></p>
+                    <p>Phone: <a href="tel:+94771234567">+94771234567</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 SmartCart Online Store. All rights reserved.</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

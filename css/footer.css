@@ -1,0 +1,76 @@
+/* Footer: link this AFTER style.css / contact.css so it overrides the old .footer */
+
+.footer {
+    padding: 0;
+    height: auto;
+    text-align: left;
+    font-size: 15px;
+    color: #cbd5e1;
+    background-color: #111827;
+    box-shadow: none;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 40px;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 45px 20px 35px;
+}
+
+.footer p {
+    margin: 0 0 10px;
+    line-height: 1.6;
+}
+
+.footer-brand {
+    margin: 0 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: #fff;
+}
+
+.footer-col h4 {
+    margin: 0 0 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: #d97706;
+}
+
+.footer-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 9px;
+}
+
+.footer .footer-col a {
+    color: #e2e8f0;
+    transition: color 0.2s;
+}
+
+.footer .footer-col a:hover {
+    color: #d97706;
+}
+
+.footer-bottom {
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    border-top: 1px solid #d97706;
+}
+
+@media (max-width: 650px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 35px 20px 25px;
+    }
+}

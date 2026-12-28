@@ -1,8 +1,18 @@
 const name = document.getElementById('name');
-const email = document.getElementById('newEmail');
+const email = document.getElementById('email');
+const LoginEmail = document.getElementById('loginEmail');
 const password = document.getElementById('newPassword');
-const confirmPassword = document.getElementById('confirmPassword');
 const form = document.getElementById('signUpForm');
+const loginForm = document.getElementById('LoginForm');
+
+const container = document.querySelector('.container');
+const registerBtn = document.querySelector('.register-btn');
+const loginBtn = document.querySelector('.login-btn');
+
+registerBtn.addEventListener('click', ()=>{ container.classList.add('active');});
+
+loginBtn.addEventListener('click', ()=>{container.classList.remove('active');});
+
 
 function setError(input, errorId, message) {
     const errorMessage = document.getElementById(errorId);
@@ -29,35 +39,30 @@ function validateName() {
     return true;
 }
 
-function validateEmail() {
-    const val = email.value.trim();
+function validateEmail(input, errorId) {
+    const val = input.value.trim();
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!val) {
-        setError(email, 'emailError', 'Email is required.');
+        setError(input, errorId, 'Email is required.');
         return false;
     }
     if (!pattern.test(val)) {
-        setError(email, 'emailError', 'Enter a valid email address.');
+        setError(input, errorId, 'Enter a valid email address.');
         return false;
     }
-    setError(email, 'emailError', '');
+    setError(input, errorId, '');
     return true;
 }
 
 function validatePassword() {
     const val = password.value;
-    // Requires: 8+ chars, 1 lowercase, 1 uppercase, 1 digit, 1 special character
     const pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
     if (!val) {
         setError(password, 'passwordError', 'Password is required.');
         return false;
     }
     if (!pattern.test(val)) {
-        setError(
-            password,
-            'passwordError',
-            'Password must be at least 8 characters and contain a lowercase letter, uppercase letter, digit, and special character.'
-        );
+        setError(password,'passwordError','Invalid Password.');
         return false;
     }
     setError(password, 'passwordError', '');
@@ -78,18 +83,26 @@ function validateConfirmPassword() {
     return true;
 }
 
-email.addEventListener('blur', validateEmail);
-password.addEventListener('blur', validatePassword);
-confirmPassword.addEventListener('blur', validateConfirmPassword);
+LoginEmail.addEventListener('blur', () => validateEmail(LoginEmail,'loginEmailError'));
 name.addEventListener('blur', validateName);
+email.addEventListener('blur', () => validateEmail(email,'emailError'));
+password.addEventListener('blur', validatePassword);
+
 
 form.addEventListener('submit', (e) => {
     const isNameValid = validateName();
-    const isEmailValid = validateEmail();
+    const isEmailValid = validateEmail(email,'emailError');
     const isPasswordValid = validatePassword();
-    const isConfirmValid = validateConfirmPassword();
 
-    if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmValid) {
+    if (!isNameValid || !isEmailValid || !isPasswordValid) {
+        e.preventDefault();
+    }
+});
+
+loginForm.addEventListener('submit', (e) => {
+    const isEmailValid = validateEmail(LoginEmail,'loginEmailError');
+
+    if (!isEmailValid) {
         e.preventDefault();
     }
 });
